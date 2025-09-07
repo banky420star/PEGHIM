@@ -25,12 +25,14 @@ from server.db import DatabaseManager
 from server.encrypt import QuantumEncryption
 from server.exploit_db import ExploitDatabase
 from server.ai_exploit import AIExploitMutator
+from server.secure_config import secure_config
 
 class PegasusC2Server:
     def __init__(self, config_path: str = "config.json"):
         """Initialize the God-Tier Pegasus C2 Server"""
-        self.config = self.load_config(config_path)
-        self.db = DatabaseManager()
+        # Use secure configuration
+        self.config = secure_config.get_config()
+        self.db = DatabaseManager(self.config['database']['path'])
         self.encryption = QuantumEncryption()
         self.exploit_db = ExploitDatabase()
         self.ai_mutator = AIExploitMutator()

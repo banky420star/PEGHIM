@@ -127,6 +127,18 @@ class DatabaseManager:
     def store_infection_report(self, device_id: str, data: Dict) -> bool:
         """Store infection report from a compromised device"""
         try:
+            # Validate input parameters
+            if not isinstance(device_id, str) or not device_id.strip():
+                self.logger.error("Invalid device_id: must be non-empty string")
+                return False
+                
+            if not isinstance(data, dict):
+                self.logger.error("Invalid data: must be dictionary")
+                return False
+                
+            # Sanitize device_id to prevent injection
+            device_id = device_id.strip()[:100]  # Limit length and trim whitespace
+                
             with self.lock:
                 conn = sqlite3.connect(self.db_path)
                 cursor = conn.cursor()
@@ -181,6 +193,18 @@ class DatabaseManager:
     def store_exfiltrated_data(self, device_id: str, data: Dict) -> bool:
         """Store exfiltrated data from compromised device"""
         try:
+            # Validate input parameters
+            if not isinstance(device_id, str) or not device_id.strip():
+                self.logger.error("Invalid device_id: must be non-empty string")
+                return False
+                
+            if not isinstance(data, dict):
+                self.logger.error("Invalid data: must be dictionary")
+                return False
+                
+            # Sanitize device_id
+            device_id = device_id.strip()[:100]
+                
             with self.lock:
                 conn = sqlite3.connect(self.db_path)
                 cursor = conn.cursor()
@@ -377,6 +401,25 @@ class DatabaseManager:
     def update_victim_status(self, device_id: str, status: str) -> bool:
         """Update victim status"""
         try:
+            # Validate input parameters
+            if not isinstance(device_id, str) or not device_id.strip():
+                self.logger.error("Invalid device_id: must be non-empty string")
+                return False
+                
+            if not isinstance(status, str) or not status.strip():
+                self.logger.error("Invalid status: must be non-empty string")
+                return False
+                
+            # Validate status values to prevent injection
+            valid_statuses = ['active', 'inactive', 'compromised', 'clean']
+            if status not in valid_statuses:
+                self.logger.error(f"Invalid status: {status}. Must be one of {valid_statuses}")
+                return False
+                
+            # Sanitize inputs
+            device_id = device_id.strip()[:100]
+            status = status.strip()
+                
             with self.lock:
                 conn = sqlite3.connect(self.db_path)
                 cursor = conn.cursor()
@@ -441,27 +484,30 @@ class DatabaseManager:
     def cleanup_old_data(self, days: int = 30) -> bool:
         """Clean up old data to prevent database bloat"""
         try:
+            # Validate input to prevent SQL injection
+            if not isinstance(days, int) or days < 0:
+                self.logger.error(f"Invalid days parameter: {days}")
+                return False
+                
             with self.lock:
                 conn = sqlite3.connect(self.db_path)
                 cursor = conn.cursor()
                 
-                # Delete old streams
+                # Use parameterized queries to prevent SQL injection
                 cursor.execute('''
                     DELETE FROM streams 
-                    WHERE timestamp < datetime('now', '-{} days')
-                '''.format(days))
+                    WHERE timestamp < datetime('now', '-' || ? || ' days')
+                ''', (str(days),))
                 
-                # Delete old command results
                 cursor.execute('''
                     DELETE FROM command_results 
-                    WHERE timestamp < datetime('now', '-{} days')
-                '''.format(days))
+                    WHERE timestamp < datetime('now', '-' || ? || ' days')
+                ''', (str(days),))
                 
-                # Delete old analytics
                 cursor.execute('''
                     DELETE FROM analytics 
-                    WHERE timestamp < datetime('now', '-{} days')
-                '''.format(days))
+                    WHERE timestamp < datetime('now', '-' || ? || ' days')
+                ''', (str(days),))
                 
                 conn.commit()
                 conn.close()

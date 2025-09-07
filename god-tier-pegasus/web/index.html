@@ -83,39 +83,112 @@
                 </div>
             </header>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>🎯 Active Infections</h3>
-                <div class="stat-number" id="active-infections">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>📊 Data Streams</h3>
-                <div class="stat-number" id="data-streams">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>🔥 Exploits Ready</h3>
-                <div class="stat-number" id="exploits-ready">0</div>
-            </div>
-            <div class="stat-card">
-                <h3>💾 Data Exfiltrated</h3>
-                <div class="stat-number" id="data-exfiltrated">0 MB</div>
-            </div>
-        </div>
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
 
-        <div class="main-content">
-            <div class="section">
-                <h2>🎯 Infected Prey</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Infections</h3>
+                            <div class="stat-number" id="active-infections">0</div>
+                            <div class="stat-change positive" id="infections-change">+0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Live Streams</h3>
+                            <div class="stat-number" id="data-streams">0</div>
+                            <div class="stat-change" id="streams-change">0 active</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bomb"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Exploits Ready</h3>
+                            <div class="stat-number" id="exploits-ready">0</div>
+                            <div class="stat-change" id="exploits-change">0 new</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Data Exfiltrated</h3>
+                            <div class="stat-number" id="data-exfiltrated">0 MB</div>
+                            <div class="stat-change positive" id="data-change">+0 MB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-line"></i> Infection Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="infection-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                        <div class="activity-feed" id="activity-feed">
+                            <div class="activity-item">
+                                <i class="fas fa-info-circle"></i>
+                                <span>System initialized</span>
+                                <small>Just now</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Victims Section -->
+            <section id="victims-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-crosshairs"></i> Infected Victims</h2>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="victims-search" placeholder="Search victims...">
+                        </div>
+                        <select id="victims-filter" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="error">Error</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
                 <div class="table-container">
-                    <table id="victims-table">
+                    <table id="victims-table" class="data-table">
                         <thead>
                             <tr>
-                                <th>Device ID</th>
-                                <th>Platform</th>
-                                <th>App Used</th>
-                                <th>First Seen</th>
-                                <th>Last Seen</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th><i class="fas fa-mobile-alt"></i> Device ID</th>
+                                <th><i class="fas fa-desktop"></i> Platform</th>
+                                <th><i class="fas fa-app-store"></i> App Used</th>
+                                <th><i class="fas fa-calendar-plus"></i> First Seen</th>
+                                <th><i class="fas fa-clock"></i> Last Seen</th>
+                                <th><i class="fas fa-circle"></i> Status</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
                             </tr>
                         </thead>
                         <tbody id="victims-tbody">
@@ -123,19 +196,39 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <div class="section">
-                <h2>📡 Live Streams</h2>
+            <!-- Streams Section -->
+            <section id="streams-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-broadcast-tower"></i> Live Data Streams</h2>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="streams-search" placeholder="Search streams...">
+                        </div>
+                        <select id="streams-filter" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="microphone">Microphone</option>
+                            <option value="camera">Camera</option>
+                            <option value="location">Location</option>
+                            <option value="biometrics">Biometrics</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
                 <div class="table-container">
-                    <table id="streams-table">
+                    <table id="streams-table" class="data-table">
                         <thead>
                             <tr>
-                                <th>Device ID</th>
-                                <th>Stream Type</th>
-                                <th>Timestamp</th>
-                                <th>Size</th>
-                                <th>Actions</th>
+                                <th><i class="fas fa-mobile-alt"></i> Device ID</th>
+                                <th><i class="fas fa-stream"></i> Stream Type</th>
+                                <th><i class="fas fa-clock"></i> Timestamp</th>
+                                <th><i class="fas fa-weight"></i> Size</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
                             </tr>
                         </thead>
                         <tbody id="streams-tbody">
@@ -143,20 +236,43 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <div class="section">
-                <h2>🔥 Exploits Database</h2>
+            <!-- Exploits Section -->
+            <section id="exploits-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bomb"></i> Exploits Database</h2>
+                    <div class="section-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="exploits-search" placeholder="Search exploits...">
+                        </div>
+                        <select id="exploits-filter" class="filter-select">
+                            <option value="all">All Apps</option>
+                            <option value="imessage">iMessage</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="signal">Signal</option>
+                            <option value="telegram">Telegram</option>
+                        </select>
+                        <button class="btn btn-success" onclick="generateNewExploit()">
+                            <i class="fas fa-plus"></i> Generate New
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
                 <div class="table-container">
-                    <table id="exploits-table">
+                    <table id="exploits-table" class="data-table">
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Target App</th>
-                                <th>Type</th>
-                                <th>Success Rate</th>
-                                <th>Last Used</th>
-                                <th>Actions</th>
+                                <th><i class="fas fa-tag"></i> Name</th>
+                                <th><i class="fas fa-mobile-alt"></i> Target App</th>
+                                <th><i class="fas fa-code"></i> Type</th>
+                                <th><i class="fas fa-percentage"></i> Success Rate</th>
+                                <th><i class="fas fa-clock"></i> Last Used</th>
+                                <th><i class="fas fa-cogs"></i> Actions</th>
                             </tr>
                         </thead>
                         <tbody id="exploits-tbody">
@@ -164,76 +280,251 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <div class="section">
-                <h2>🎯 Infect New Victim</h2>
-                <div class="infection-form">
-                    <div class="form-group">
-                        <label for="target-id">Target ID (Phone/Email/Username):</label>
-                        <input type="text" id="target-id" placeholder="Enter target identifier">
-                    </div>
-                    <div class="form-group">
-                        <label for="target-app">Target App:</label>
-                        <select id="target-app">
-                            <option value="imessage">iMessage</option>
-                            <option value="whatsapp">WhatsApp</option>
-                            <option value="signal">Signal</option>
-                            <option value="telegram">Telegram</option>
-                            <option value="sms">SMS</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="exploit-type">Exploit Type:</label>
-                        <select id="exploit-type">
-                            <option value="zero_click">Zero-Click</option>
-                            <option value="buffer_overflow">Buffer Overflow</option>
-                            <option value="code_injection">Code Injection</option>
-                        </select>
-                    </div>
-                    <button id="infect-button" onclick="infectTarget()">🔥 Fuck 'Em Up</button>
+            <!-- Infect Target Section -->
+            <section id="infect-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-virus"></i> Infect New Target</h2>
                 </div>
-            </div>
 
-            <div class="section">
-                <h2>📊 Server Statistics</h2>
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-label">Server Uptime:</span>
-                        <span class="stat-value" id="server-uptime">Running</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Total Infections:</span>
-                        <span class="stat-value" id="total-infections">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Commands Executed:</span>
-                        <span class="stat-value" id="commands-executed">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Active Sessions:</span>
-                        <span class="stat-value" id="active-sessions">0</span>
-                    </div>
-                </div>
-            </div>
+                <div class="infect-form-container">
+                    <div class="infect-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target-id">
+                                    <i class="fas fa-crosshairs"></i> Target Identifier
+                                </label>
+                                <input type="text" id="target-id" placeholder="Phone number, email, or username">
+                                <small>Enter the target's contact information</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target-app">
+                                    <i class="fas fa-mobile-alt"></i> Target Application
+                                </label>
+                                <select id="target-app">
+                                    <option value="imessage">iMessage</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                    <option value="signal">Signal</option>
+                                    <option value="telegram">Telegram</option>
+                                    <option value="sms">SMS</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="exploit-type">
+                                    <i class="fas fa-code"></i> Exploit Type
+                                </label>
+                                <select id="exploit-type">
+                                    <option value="zero_click">Zero-Click</option>
+                                    <option value="buffer_overflow">Buffer Overflow</option>
+                                    <option value="code_injection">Code Injection</option>
+                                </select>
+                            </div>
+                        </div>
 
-            <div class="section">
-                <h2>🛠️ System Controls</h2>
-                <div class="controls-grid">
-                    <button onclick="refreshData()" class="control-button">🔄 Refresh Data</button>
-                    <button onclick="cleanupOldData()" class="control-button">🧹 Cleanup Old Data</button>
-                    <button onclick="backupDatabase()" class="control-button">💾 Backup Database</button>
-                    <button onclick="generateNewExploit()" class="control-button">🧬 Generate New Exploit</button>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="payload-options">
+                                    <i class="fas fa-cog"></i> Payload Options
+                                </label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="enable-persistence" checked>
+                                        <span class="checkmark"></span>
+                                        Enable Persistence
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="enable-stealth" checked>
+                                        <span class="checkmark"></span>
+                                        Stealth Mode
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="enable-exfiltration" checked>
+                                        <span class="checkmark"></span>
+                                        Data Exfiltration
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="infect-button" class="btn btn-danger btn-large" onclick="infectTarget()">
+                                <i class="fas fa-virus"></i> Launch Attack
+                            </button>
+                            <button class="btn btn-secondary" onclick="clearInfectForm()">
+                                <i class="fas fa-times"></i> Clear Form
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="infect-preview">
+                        <h3><i class="fas fa-eye"></i> Attack Preview</h3>
+                        <div class="preview-content" id="attack-preview">
+                            <p>Configure your attack parameters to see the preview</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Analytics & Reports</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="exportReport()">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-pie"></i> Platform Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="platform-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-bar"></i> Success Rates</h3>
+                        <div class="chart-container">
+                            <canvas id="success-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-clock"></i> Activity Timeline</h3>
+                        <div class="chart-container">
+                            <canvas id="timeline-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-globe"></i> Geographic Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="geo-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> System Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-server"></i> Server Configuration</h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <label>Server Port</label>
+                                <input type="number" value="1337" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Max Connections</label>
+                                <input type="number" value="1000" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>SSL Enabled</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <label>Rate Limiting</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>Authentication Required</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>Session Timeout (minutes)</label>
+                                <input type="number" value="60" class="setting-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Database Settings</h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <label>Backup Interval (hours)</label>
+                                <input type="number" value="24" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Data Retention (days)</label>
+                                <input type="number" value="90" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Auto Cleanup</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-tools"></i> System Controls</h3>
+                        <div class="settings-content">
+                            <button class="btn btn-warning" onclick="cleanupOldData()">
+                                <i class="fas fa-broom"></i> Cleanup Old Data
+                            </button>
+                            <button class="btn btn-info" onclick="backupDatabase()">
+                                <i class="fas fa-save"></i> Backup Database
+                            </button>
+                            <button class="btn btn-danger" onclick="restartServer()">
+                                <i class="fas fa-power-off"></i> Restart Server
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
         <footer>
-            <p>🔥 God-Tier Pegasus v1.0 - Ultimate Zero-Click Spyware 🔥</p>
+            <p>🔥 God-Tier Pegasus v2.0 - Ultimate Zero-Click Spyware 🔥</p>
             <p>Built for total world domination and chaos</p>
         </footer>
     </div>
 
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Modal content will be inserted here -->
+            </div>
+            <div class="modal-footer" id="modal-footer">
+                <!-- Modal footer will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
