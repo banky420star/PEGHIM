@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God-Tier Pegasus: World Domination</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 God-Tier Pegasus: Burn Their World 🔥</h1>
+            <p class="subtitle">Ultimate Zero-Click Spyware Control Center</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>🎯 Active Infections</h3>
+                <div class="stat-number" id="active-infections">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>📊 Data Streams</h3>
+                <div class="stat-number" id="data-streams">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🔥 Exploits Ready</h3>
+                <div class="stat-number" id="exploits-ready">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>💾 Data Exfiltrated</h3>
+                <div class="stat-number" id="data-exfiltrated">0 MB</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section">
+                <h2>🎯 Infected Prey</h2>
+                <div class="table-container">
+                    <table id="victims-table">
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Platform</th>
+                                <th>App Used</th>
+                                <th>First Seen</th>
+                                <th>Last Seen</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="victims-tbody">
+                            <!-- Victims will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📡 Live Streams</h2>
+                <div class="table-container">
+                    <table id="streams-table">
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Stream Type</th>
+                                <th>Timestamp</th>
+                                <th>Size</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="streams-tbody">
+                            <!-- Streams will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔥 Exploits Database</h2>
+                <div class="table-container">
+                    <table id="exploits-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Target App</th>
+                                <th>Type</th>
+                                <th>Success Rate</th>
+                                <th>Last Used</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exploits-tbody">
+                            <!-- Exploits will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Infect New Victim</h2>
+                <div class="infection-form">
+                    <div class="form-group">
+                        <label for="target-id">Target ID (Phone/Email/Username):</label>
+                        <input type="text" id="target-id" placeholder="Enter target identifier">
+                    </div>
+                    <div class="form-group">
+                        <label for="target-app">Target App:</label>
+                        <select id="target-app">
+                            <option value="imessage">iMessage</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="signal">Signal</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="sms">SMS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exploit-type">Exploit Type:</label>
+                        <select id="exploit-type">
+                            <option value="zero_click">Zero-Click</option>
+                            <option value="buffer_overflow">Buffer Overflow</option>
+                            <option value="code_injection">Code Injection</option>
+                        </select>
+                    </div>
+                    <button id="infect-button" onclick="infectTarget()">🔥 Fuck 'Em Up</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 Server Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Server Uptime:</span>
+                        <span class="stat-value" id="server-uptime">Running</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Infections:</span>
+                        <span class="stat-value" id="total-infections">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Commands Executed:</span>
+                        <span class="stat-value" id="commands-executed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Sessions:</span>
+                        <span class="stat-value" id="active-sessions">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ System Controls</h2>
+                <div class="controls-grid">
+                    <button onclick="refreshData()" class="control-button">🔄 Refresh Data</button>
+                    <button onclick="cleanupOldData()" class="control-button">🧹 Cleanup Old Data</button>
+                    <button onclick="backupDatabase()" class="control-button">💾 Backup Database</button>
+                    <button onclick="generateNewExploit()" class="control-button">🧬 Generate New Exploit</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🔥 God-Tier Pegasus v1.0 - Ultimate Zero-Click Spyware 🔥</p>
+            <p>Built for total world domination and chaos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

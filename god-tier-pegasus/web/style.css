@@ -1,0 +1,404 @@
+/* God-Tier Pegasus Dashboard Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #000000 100%);
+    color: #ff1a1a;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 26, 26, 0.1);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 26, 26, 0.3);
+}
+
+h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 15px #ff0000;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff1a1a, #ff6666, #ff1a1a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #ff6666;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(255, 26, 26, 0.4);
+}
+
+.stat-card h3 {
+    color: #ff6666;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.stat-number {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ff1a1a;
+    text-shadow: 0 0 10px #ff0000;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    gap: 30px;
+}
+
+.section {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.2);
+}
+
+.section h2 {
+    color: #ff1a1a;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff0000;
+    border-bottom: 2px solid #ff1a1a;
+    padding-bottom: 10px;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+    border-radius: 5px;
+    border: 1px solid #ff1a1a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ff1a1a;
+    color: #fff;
+}
+
+th {
+    background: rgba(255, 26, 26, 0.2);
+    color: #ff1a1a;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+tr:hover {
+    background: rgba(255, 26, 26, 0.1);
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 5px #000;
+    box-shadow: 0 0 10px rgba(255, 26, 26, 0.3);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #cc0000, #990000);
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.5);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#infect-button {
+    background: linear-gradient(45deg, #ff0000, #cc0000);
+    font-size: 1.2em;
+    padding: 15px 30px;
+    text-shadow: 0 0 10px #000;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+#infect-button:hover {
+    background: linear-gradient(45deg, #cc0000, #990000);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+/* Form Styles */
+.infection-form {
+    display: grid;
+    gap: 20px;
+    max-width: 600px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    color: #ff6666;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border: 2px solid #ff1a1a;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #ff6666;
+    box-shadow: 0 0 10px rgba(255, 26, 26, 0.3);
+}
+
+/* Stats Container */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 26, 26, 0.1);
+    border: 1px solid #ff1a1a;
+    border-radius: 5px;
+}
+
+.stat-label {
+    color: #ff6666;
+    font-weight: bold;
+}
+
+.stat-value {
+    color: #ff1a1a;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+/* Controls Grid */
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.control-button {
+    background: linear-gradient(45deg, #333, #666);
+    color: #fff;
+    border: 2px solid #ff1a1a;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.control-button:hover {
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.5);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255, 26, 26, 0.1);
+    border: 2px solid #ff1a1a;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.2);
+}
+
+footer p {
+    color: #ff6666;
+    margin: 5px 0;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-container {
+        font-size: 0.9em;
+    }
+    
+    th, td {
+        padding: 8px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px rgba(255, 26, 26, 0.2); }
+    50% { box-shadow: 0 0 25px rgba(255, 26, 26, 0.4); }
+    100% { box-shadow: 0 0 15px rgba(255, 26, 26, 0.2); }
+}
+
+.stat-card {
+    animation: pulse 3s infinite;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #ff1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #cc0000, #990000);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 26, 26, 0.3);
+    border-radius: 50%;
+    border-top-color: #ff1a1a;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Status Indicators */
+.status-active {
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+}
+
+.status-inactive {
+    color: #ff6666;
+    text-shadow: 0 0 5px #ff6666;
+}
+
+.status-error {
+    color: #ff0000;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+/* Action Buttons */
+.action-button {
+    background: linear-gradient(45deg, #333, #666);
+    color: #fff;
+    border: 1px solid #ff1a1a;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin: 2px;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover {
+    background: linear-gradient(45deg, #ff1a1a, #cc0000);
+    box-shadow: 0 0 10px rgba(255, 26, 26, 0.3);
+}
+
+.action-button.stream {
+    background: linear-gradient(45deg, #0066cc, #004499);
+}
+
+.action-button.stream:hover {
+    background: linear-gradient(45deg, #004499, #003366);
+}
+
+.action-button.exploit {
+    background: linear-gradient(45deg, #cc6600, #994400);
+}
+
+.action-button.exploit:hover {
+    background: linear-gradient(45deg, #994400, #663300);
+}
