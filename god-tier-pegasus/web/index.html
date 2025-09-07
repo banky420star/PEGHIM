@@ -5,13 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>God-Tier Pegasus: World Domination</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-skull-crossbones"></i>
+        </div>
+        <p>Initializing God-Tier Pegasus...</p>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Main Container -->
     <div class="container">
-        <header>
-            <h1>🔥 God-Tier Pegasus: Burn Their World 🔥</h1>
-            <p class="subtitle">Ultimate Zero-Click Spyware Control Center</p>
-        </header>
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-skull-crossbones"></i> Pegasus</h2>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="menu-item" data-section="victims">
+                    <i class="fas fa-crosshairs"></i>
+                    <span>Victims</span>
+                </li>
+                <li class="menu-item" data-section="streams">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>Live Streams</span>
+                </li>
+                <li class="menu-item" data-section="exploits">
+                    <i class="fas fa-bomb"></i>
+                    <span>Exploits</span>
+                </li>
+                <li class="menu-item" data-section="infect">
+                    <i class="fas fa-virus"></i>
+                    <span>Infect Target</span>
+                </li>
+                <li class="menu-item" data-section="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>🔥 God-Tier Pegasus Control Center 🔥</h1>
+                </div>
+                <div class="header-right">
+                    <div class="connection-status" id="connection-status">
+                        <i class="fas fa-circle"></i>
+                        <span>Connected</span>
+                    </div>
+                    <div class="user-info">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
 
         <div class="stats-grid">
             <div class="stat-card">
