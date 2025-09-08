@@ -62,6 +62,9 @@ function initializeLoginForm() {
     // Auto-focus username field
     usernameInput.focus();
     
+    // Initialize quick login buttons
+    initializeQuickLoginButtons();
+    
     // Demo credentials notice
     showDemoCredentials();
 }
@@ -296,10 +299,45 @@ function lockAccount() {
     }, 5 * 60 * 1000);
 }
 
+// Initialize quick login buttons
+function initializeQuickLoginButtons() {
+    const quickLoginButtons = document.querySelectorAll('.quick-login-btn');
+    
+    quickLoginButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const username = this.dataset.username;
+            const password = this.dataset.password;
+            
+            // Fill in the form fields
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            
+            // Add visual feedback
+            this.style.transform = 'scale(0.95)';
+            this.style.background = 'var(--success-color)';
+            this.style.borderColor = 'var(--success-color)';
+            
+            setTimeout(() => {
+                this.style.transform = '';
+                this.style.background = '';
+                this.style.borderColor = '';
+            }, 200);
+            
+            // Show notification
+            showNotification(`Quick login: ${username}`, 'info');
+            
+            // Auto-submit after a brief delay
+            setTimeout(() => {
+                handleLogin(new Event('submit'));
+            }, 500);
+        });
+    });
+}
+
 // Show demo credentials
 function showDemoCredentials() {
     setTimeout(() => {
-        showNotification('Demo credentials: admin/pegasus2024, operator/spyware123, demo/demo123', 'info');
+        showNotification('💡 Use quick login buttons or keyboard shortcuts (Ctrl+A, Ctrl+O, Ctrl+D)', 'info');
     }, 2000);
 }
 
@@ -426,6 +464,14 @@ document.addEventListener('keydown', function(event) {
         document.getElementById('username').value = 'admin';
         document.getElementById('password').value = 'pegasus2024';
         showNotification('Admin credentials filled', 'info');
+    }
+    
+    // Ctrl+O for operator credentials
+    if (event.ctrlKey && event.key === 'o') {
+        event.preventDefault();
+        document.getElementById('username').value = 'operator';
+        document.getElementById('password').value = 'spyware123';
+        showNotification('Operator credentials filled', 'info');
     }
 });
 

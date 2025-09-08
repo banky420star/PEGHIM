@@ -20,18 +20,40 @@
             </div>
 
             <form class="login-form" id="login-form">
+                <!-- Quick Login Buttons -->
+                <div class="quick-login-section">
+                    <p class="quick-login-label">Quick Login:</p>
+                    <div class="quick-login-buttons">
+                        <button type="button" class="quick-login-btn" data-username="admin" data-password="pegasus2024">
+                            <i class="fas fa-crown"></i> Admin
+                        </button>
+                        <button type="button" class="quick-login-btn" data-username="operator" data-password="spyware123">
+                            <i class="fas fa-user-shield"></i> Operator
+                        </button>
+                        <button type="button" class="quick-login-btn" data-username="demo" data-password="demo123">
+                            <i class="fas fa-user"></i> Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-divider">
+                    <span>or enter manually</span>
+                </div>
+                
                 <div class="form-group">
                     <label for="username">
                         <i class="fas fa-user"></i> Username
                     </label>
-                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                    <input type="text" id="username" name="username" required placeholder="admin, operator, or demo" autocomplete="username">
+                    <div class="input-hint">Try: admin, operator, or demo</div>
                 </div>
 
                 <div class="form-group">
                     <label for="password">
                         <i class="fas fa-lock"></i> Password
                     </label>
-                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    <input type="password" id="password" name="password" required placeholder="Enter password" autocomplete="current-password">
+                    <div class="input-hint">Use the quick login buttons above for easy access</div>
                 </div>
 
                 <div class="form-options">
@@ -46,6 +68,14 @@
                 <button type="submit" class="btn btn-danger btn-large login-btn">
                     <i class="fas fa-sign-in-alt"></i> Access Control Center
                 </button>
+                
+                <!-- Keyboard Shortcuts Info -->
+                <div class="keyboard-shortcuts">
+                    <p><strong>Keyboard Shortcuts:</strong></p>
+                    <p><kbd>Ctrl</kbd> + <kbd>A</kbd> = Admin Login</p>
+                    <p><kbd>Ctrl</kbd> + <kbd>O</kbd> = Operator Login</p>
+                    <p><kbd>Ctrl</kbd> + <kbd>D</kbd> = Demo Login</p>
+                </div>
             </form>
 
             <div class="login-footer">
